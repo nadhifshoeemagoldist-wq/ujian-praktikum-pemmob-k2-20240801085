@@ -13,7 +13,9 @@ void main() {
 
     // Tap button to enter home screen
     await tester.tap(find.text('Masuk Layanan Lost & Found'));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump();
 
     // Verify AppBar on HomeScreen contains #085
     expect(find.text('#085 | Campus Lost & Found'), findsOneWidget);
